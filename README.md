@@ -18,7 +18,6 @@ An Arabic-first procurement intelligence platform for teams that need reliable a
 | [frontend-deploy](../../tree/frontend-deploy) | Standalone showcase with 32 fictional invoices, 6 searchable PDF contracts, four accounts and local review/answer workflows |
 | [backend](../../tree/backend) | FastAPI, PostgreSQL, Alembic, secure storage and worker, API contract and tests |
 | [ai](../../tree/ai) | Integrated RAG, Gemini, invoice capture, tool orchestration, evaluation source and attributed data references |
-| [system-design](../../tree/system-design) | Interactive system architecture atlas, original design documents and diagrams |
 
 ## Deploy the client showcase on Vercel
 
