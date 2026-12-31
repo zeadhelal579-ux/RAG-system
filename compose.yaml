@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:18.7
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bayan
+      POSTGRES_DB: bayan
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "bayan", "-d", "bayan"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  api:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: "postgresql+psycopg://bayan:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/bayan"
+      STORAGE_ROOT: /data/invoices
+      API_DOCS_ENABLED: "false"
+      FORWARDED_ALLOW_IPS: "*"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - originals:/data/invoices
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import json, sys, urllib.request; sys.exit(json.load(urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2))['db'] != 'ok')"
+      interval: 10s
+      timeout: 3s
+      retries: 4
+      start_period: 15s
+
+  web:
+    build: ../front-end
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"
+
+volumes:
+  database:
+  originals:

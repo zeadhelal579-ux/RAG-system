@@ -1,0 +1,243 @@
+{
+  "permissions": [
+    "ask_data",
+    "view_analytics",
+    "view_documents",
+    "upload_documents",
+    "review_extractions",
+    "request_documents",
+    "approve_documents"
+  ],
+  "roles": {
+    "manager": [
+      "ask_data",
+      "view_analytics",
+      "view_documents",
+      "request_documents"
+    ],
+    "reviewer": [
+      "view_documents",
+      "upload_documents",
+      "review_extractions"
+    ],
+    "approver": [
+      "view_documents",
+      "approve_documents"
+    ],
+    "limited": [
+      "ask_data"
+    ]
+  },
+  "document_types": [
+    "purchase_invoice",
+    "contract"
+  ],
+  "document_statuses": [
+    "uploaded",
+    "extracting",
+    "needs_review",
+    "approved",
+    "rejected",
+    "failed",
+    "indexed",
+    "superseded"
+  ],
+  "job_statuses": [
+    "queued",
+    "running",
+    "succeeded",
+    "failed"
+  ],
+  "review_statuses": [
+    "pending",
+    "approved",
+    "rejected"
+  ],
+  "failure_codes": [
+    "LLM_UNAVAILABLE",
+    "INVALID_MODEL_OUTPUT",
+    "INTERNAL_ERROR",
+    "NO_SEARCHABLE_TEXT",
+    "CONTRACT_VERSION_CONFLICT"
+  ],
+  "errors": {
+    "INVALID_CREDENTIALS": 401,
+    "UNAUTHENTICATED": 401,
+    "TOKEN_EXPIRED": 401,
+    "FORBIDDEN": 403,
+    "NOT_FOUND": 404,
+    "STATE_CONFLICT": 409,
+    "DUPLICATE_DOCUMENT": 409,
+    "FILE_TOO_LARGE": 413,
+    "UNSUPPORTED_FILE_TYPE": 415,
+    "VALIDATION_FAILED": 422,
+    "APPROVAL_BLOCKED": 422,
+    "RATE_LIMITED": 429,
+    "LLM_UNAVAILABLE": 503,
+    "INTERNAL_ERROR": 500
+  },
+  "sse_events": [
+    "start",
+    "status",
+    "token",
+    "clarification",
+    "sources",
+    "done",
+    "error"
+  ],
+  "chat_phases": [
+    "understanding",
+    "looking_up",
+    "writing"
+  ],
+  "source_types": [
+    "purchase_order",
+    "supplier_summary",
+    "price_history",
+    "document",
+    "generated_document"
+  ],
+  "flag_severity": {
+    "FIELD_MISSING": "blocking",
+    "DATE_INVALID": "blocking",
+    "DATE_FUTURE": "blocking",
+    "CURRENCY_UNSUPPORTED": "blocking",
+    "SUM_MISMATCH": "blocking",
+    "LINE_TOTAL_MISMATCH": "blocking",
+    "PAID_EXCEEDS_TOTAL": "blocking",
+    "SUPPLIER_AMBIGUOUS": "blocking",
+    "SUPPLIER_UNKNOWN": "warning",
+    "MATERIAL_UNKNOWN": "warning",
+    "DUPLICATE_PO_KEY": "warning",
+    "UNIT_MISMATCH": "warning"
+  },
+  "header_fields": [
+    "supplier_name",
+    "invoice_number",
+    "invoice_date",
+    "currency",
+    "tax_amount",
+    "discount_amount",
+    "total_amount",
+    "paid_amount"
+  ],
+  "item_fields": [
+    "description",
+    "quantity",
+    "unit",
+    "unit_price",
+    "line_total"
+  ],
+  "tool_permissions": {
+    "search_suppliers": "ask_data",
+    "get_last_purchase_order": "ask_data",
+    "get_purchase_orders": "ask_data",
+    "get_supplier_summary": "view_analytics",
+    "get_price_history": "view_analytics",
+    "search_documents": "view_documents"
+  },
+  "api": [
+    {
+      "id": "API-01",
+      "method": "POST",
+      "path": "/auth/login",
+      "permission": null
+    },
+    {
+      "id": "API-02",
+      "method": "GET",
+      "path": "/auth/me",
+      "permission": "authenticated"
+    },
+    {
+      "id": "API-03",
+      "method": "GET",
+      "path": "/health",
+      "permission": null
+    },
+    {
+      "id": "API-04",
+      "method": "POST",
+      "path": "/chat",
+      "permission": "ask_data"
+    },
+    {
+      "id": "API-05",
+      "method": "GET",
+      "path": "/conversations",
+      "permission": "ask_data"
+    },
+    {
+      "id": "API-06",
+      "method": "GET",
+      "path": "/conversations/{conversation_id}",
+      "permission": "ask_data"
+    },
+    {
+      "id": "API-07",
+      "method": "POST",
+      "path": "/documents",
+      "permission": "upload_documents"
+    },
+    {
+      "id": "API-08",
+      "method": "GET",
+      "path": "/documents",
+      "permission": "view_documents"
+    },
+    {
+      "id": "API-09",
+      "method": "GET",
+      "path": "/documents/{document_id}",
+      "permission": "view_documents"
+    },
+    {
+      "id": "API-10",
+      "method": "GET",
+      "path": "/documents/{document_id}/file",
+      "permission": "view_documents"
+    },
+    {
+      "id": "API-11",
+      "method": "POST",
+      "path": "/documents/{document_id}/reprocess",
+      "permission": "upload_documents"
+    },
+    {
+      "id": "API-12",
+      "method": "GET",
+      "path": "/review/{document_id}",
+      "permission": "review_extractions"
+    },
+    {
+      "id": "API-13",
+      "method": "PUT",
+      "path": "/review/{document_id}/fields",
+      "permission": "review_extractions"
+    },
+    {
+      "id": "API-14",
+      "method": "POST",
+      "path": "/review/{document_id}/approve",
+      "permission": "review_extractions"
+    },
+    {
+      "id": "API-15",
+      "method": "POST",
+      "path": "/review/{document_id}/reject",
+      "permission": "review_extractions"
+    },
+    {
+      "id": "API-16",
+      "method": "GET",
+      "path": "/suppliers",
+      "permission": "review_extractions"
+    },
+    {
+      "id": "API-17",
+      "method": "GET",
+      "path": "/materials",
+      "permission": "review_extractions"
+    }
+  ]
+}
