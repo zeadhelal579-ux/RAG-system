@@ -171,12 +171,18 @@ export function UploadDropzone({ replaces, onContractUploaded }: Props): JSX.Ele
             event.currentTarget.value = "";
           }}
         />
-        {import.meta.env.MODE === "demo" && (
-          <Button disabled={sampleState === "loading"} onClick={() => void downloadSample()}>
-            <Icon name="file" size={17} />
-            {sampleState === "loading" ? ar.common.loading : ar.documents.demoSample}
-          </Button>
-        )}
+        {import.meta.env.MODE === "demo" &&
+          (isContract ? (
+            <a className="button button--secondary" href="/contracts/BAYAN-CU-2026-01.pdf" download>
+              <Icon name="file" size={17} />
+              {ar.documents.demoContractSample}
+            </a>
+          ) : (
+            <Button disabled={sampleState === "loading"} onClick={() => void downloadSample()}>
+              <Icon name="file" size={17} />
+              {sampleState === "loading" ? ar.common.loading : ar.documents.demoSample}
+            </Button>
+          ))}
         <Button
           variant="primary"
           disabled={replacementQueued}
