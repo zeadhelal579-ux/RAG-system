@@ -1,0 +1,43 @@
+{
+  "dataset": "AraReceipt",
+  "publisher": "Islam Mesabah",
+  "dataset_url": "https://huggingface.co/datasets/IslamMesabah/AraReceipt",
+  "source_revision": "d995859bd253ad37053faee8bce24b5fa1c265e2",
+  "original_dataset": "ReceiptSense by Abdelrahman Abdallah et al.",
+  "original_dataset_paper": "https://arxiv.org/abs/2406.04493",
+  "declared_license": "MIT",
+  "upstream_dataset_url": "https://huggingface.co/datasets/abdoelsayed/CORU",
+  "upstream_license_note": "The AraReceipt card declares MIT. The linked ReceiptSense/CORU release displays CC BY 4.0 in its metadata. Keep both source attributions and verify the terms for the original images before public redistribution.",
+  "document_type": "retail_receipt",
+  "preparation": "JPEG metadata removed without altering image pixels. Reference fields were checked against the visible receipt. Fields absent or ambiguous in the receipt are omitted.",
+  "cases": [
+    {
+      "source_id": 1,
+      "fields_to_check": {
+        "date": "2022-12-22",
+        "displayed_total": "257.00",
+        "line_item_count": 4
+      },
+      "review_note": "The four visible line amounts sum to 245.00. The receipt shows a total of 257.00 and does not show a breakdown for the difference.",
+      "file": "0001.jpg",
+      "source_url": "https://huggingface.co/datasets/IslamMesabah/AraReceipt/blob/d995859bd253ad37053faee8bce24b5fa1c265e2/images/0001.jpg",
+      "sha256": "35dc27fc547d06d976618f22e5cf90b4ca70c4f6ace65e62860b1ef8d62d6dd8"
+    },
+    {
+      "source_id": 4,
+      "fields_to_check": {
+        "displayed_merchant": "MASTER",
+        "date": "2022-10-21",
+        "receipt_number": "304",
+        "displayed_total": "18.00",
+        "cash_tendered": "100.00",
+        "change_given": "82.00",
+        "line_item_count": 1
+      },
+      "review_note": "The source annotation labels the cash tendered (100.00) as the total. The printed net amount is 18.00. The 82.00 difference is change, not an unpaid balance.",
+      "file": "0004.jpg",
+      "source_url": "https://huggingface.co/datasets/IslamMesabah/AraReceipt/blob/d995859bd253ad37053faee8bce24b5fa1c265e2/images/0004.jpg",
+      "sha256": "58acb7f6483b272c08ad30665ffaedc0f800ee3e24232c0592ad75d9700f3606"
+    }
+  ]
+}

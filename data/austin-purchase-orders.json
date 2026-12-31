@@ -1,0 +1,526 @@
+{
+  "publisher": "City of Austin, Texas",
+  "title": "Purchase Order Quantity Price detail for Commodity/Goods procurements",
+  "dataset_url": "https://data.austintexas.gov/d/3ebq-e9iz",
+  "api_url": "https://data.austintexas.gov/resource/3ebq-e9iz.json",
+  "open_data_policy": "https://services.austintexas.gov/edims/document.cfm?id=161941",
+  "retrieved_on": "2026-11-22",
+  "currency": "USD",
+  "selection": {
+    "candidate_award_start": "2025-01-01",
+    "candidate_award_end_exclusive": "2026-10-31",
+    "candidates_per_vendor": 12,
+    "vendor_names": [
+      "ACT PIPE & SUPPLY INC",
+      "Core & Main LP",
+      "Forterra Pipe & Precast LLC",
+      "TECHLINE INC",
+      "Tenoch Distribution LLC"
+    ],
+    "checks": "Complete published lines for each selected vendor and order number. Single vendor ID and award date, required item fields, positive quantity and amounts, and quantity times unit price matching the published line amount at 2 decimal places."
+  },
+  "limitations": [
+    "Line amounts are from purchase orders. Payment status, paid amount, and balance are unavailable in this source.",
+    "Order amount in this sample is the sum of the published line amounts.",
+    "The sample targets selected vendors and is not a census or a representative sample of Austin procurement."
+  ],
+  "purchase_orders": [
+    {
+      "purchase_order": "DO220026103002850",
+      "award_date": "2026-10-30",
+      "vendor_code": "ACT7090725",
+      "vendor_name": "ACT PIPE & SUPPLY INC",
+      "line_amount_sum": "292.98",
+      "items": [
+        {
+          "commodity_code": "67052",
+          "description": "Pipe Repair Clamps and Couplings",
+          "quantity": "2",
+          "unit": "EA",
+          "unit_price": "128.49",
+          "line_amount": "256.98"
+        },
+        {
+          "commodity_code": "67052",
+          "description": "Pipe Repair Clamps and Couplings",
+          "quantity": "6",
+          "unit": "EA",
+          "unit_price": "6",
+          "line_amount": "36"
+        }
+      ]
+    },
+    {
+      "purchase_order": "DOM1100MAX288033",
+      "award_date": "2026-10-29",
+      "vendor_code": "TEC4570250",
+      "vendor_name": "TECHLINE INC",
+      "line_amount_sum": "38420.00",
+      "items": [
+        {
+          "commodity_code": "28586",
+          "description": "Transformers, Power Distribution (Incl. Fluid Fill",
+          "quantity": "2",
+          "unit": "EA",
+          "unit_price": "6010",
+          "line_amount": "12020"
+        },
+        {
+          "commodity_code": "28586",
+          "description": "Transformers, Power Distribution (Incl. Fluid Fill",
+          "quantity": "6",
+          "unit": "EA",
+          "unit_price": "4400",
+          "line_amount": "26400"
+        }
+      ]
+    },
+    {
+      "purchase_order": "DOM1100MAX287855",
+      "award_date": "2026-10-28",
+      "vendor_code": "TEC4570250",
+      "vendor_name": "TECHLINE INC",
+      "line_amount_sum": "6744.77",
+      "items": [
+        {
+          "commodity_code": "44583",
+          "description": "Tree and Pole Climbing Equipment",
+          "quantity": "1",
+          "unit": "EA",
+          "unit_price": "37.65",
+          "line_amount": "37.65"
+        },
+        {
+          "commodity_code": "44583",
+          "description": "Tree and Pole Climbing Equipment",
+          "quantity": "2",
+          "unit": "EA",
+          "unit_price": "125.16",
+          "line_amount": "250.32"
+        },
+        {
+          "commodity_code": "44583",
+          "description": "Tree and Pole Climbing Equipment",
+          "quantity": "3",
+          "unit": "EA",
+          "unit_price": "49.56",
+          "line_amount": "148.68"
+        },
+        {
+          "commodity_code": "44583",
+          "description": "Tree and Pole Climbing Equipment",
+          "quantity": "4",
+          "unit": "EA",
+          "unit_price": "133.34",
+          "line_amount": "533.36"
+        },
+        {
+          "commodity_code": "44583",
+          "description": "Tree and Pole Climbing Equipment",
+          "quantity": "6",
+          "unit": "EA",
+          "unit_price": "248.79",
+          "line_amount": "1492.74"
+        },
+        {
+          "commodity_code": "44583",
+          "description": "Tree and Pole Climbing Equipment",
+          "quantity": "6",
+          "unit": "EA",
+          "unit_price": "253.53",
+          "line_amount": "1521.18"
+        },
+        {
+          "commodity_code": "44583",
+          "description": "Tree and Pole Climbing Equipment",
+          "quantity": "6",
+          "unit": "EA",
+          "unit_price": "460.14",
+          "line_amount": "2760.84"
+        }
+      ]
+    },
+    {
+      "purchase_order": "DOM1100MAX287688",
+      "award_date": "2026-10-26",
+      "vendor_code": "TEC4570250",
+      "vendor_name": "TECHLINE INC",
+      "line_amount_sum": "87807.90",
+      "items": [
+        {
+          "commodity_code": "28579",
+          "description": "Switches, Miscellaneous",
+          "quantity": "15",
+          "unit": "EA",
+          "unit_price": "5853.86",
+          "line_amount": "87807.9"
+        }
+      ]
+    },
+    {
+      "purchase_order": "DOM1100MAX287190",
+      "award_date": "2026-10-21",
+      "vendor_code": "TEC4570250",
+      "vendor_name": "TECHLINE INC",
+      "line_amount_sum": "20780.00",
+      "items": [
+        {
+          "commodity_code": "28586",
+          "description": "Transformers, Power Distribution (Incl. Fluid Fill",
+          "quantity": "1",
+          "unit": "EA",
+          "unit_price": "2750",
+          "line_amount": "2750"
+        },
+        {
+          "commodity_code": "28586",
+          "description": "Transformers, Power Distribution (Incl. Fluid Fill",
+          "quantity": "3",
+          "unit": "EA",
+          "unit_price": "6010",
+          "line_amount": "18030"
+        }
+      ]
+    },
+    {
+      "purchase_order": "DOM1100MAX287027",
+      "award_date": "2026-10-20",
+      "vendor_code": "TEC4570250",
+      "vendor_name": "TECHLINE INC",
+      "line_amount_sum": "55762.13",
+      "items": [
+        {
+          "commodity_code": "8903053",
+          "description": "MANHOLES, PRECAST, TYPE A",
+          "quantity": "1",
+          "unit": "EA",
+          "unit_price": "351.34",
+          "line_amount": "351.34"
+        },
+        {
+          "commodity_code": "8903053",
+          "description": "MANHOLES, PRECAST, TYPE A",
+          "quantity": "1",
+          "unit": "EA",
+          "unit_price": "466.2",
+          "line_amount": "466.2"
+        },
+        {
+          "commodity_code": "8903053",
+          "description": "MANHOLES, PRECAST, TYPE A",
+          "quantity": "1",
+          "unit": "EA",
+          "unit_price": "3864.77",
+          "line_amount": "3864.77"
+        },
+        {
+          "commodity_code": "8903053",
+          "description": "MANHOLES, PRECAST, TYPE A",
+          "quantity": "1",
+          "unit": "EA",
+          "unit_price": "3959.36",
+          "line_amount": "3959.36"
+        },
+        {
+          "commodity_code": "8903053",
+          "description": "MANHOLES, PRECAST, TYPE A",
+          "quantity": "2",
+          "unit": "EA",
+          "unit_price": "11297.02",
+          "line_amount": "22594.04"
+        },
+        {
+          "commodity_code": "8903053",
+          "description": "MANHOLES, PRECAST, TYPE A",
+          "quantity": "2",
+          "unit": "EA",
+          "unit_price": "12263.21",
+          "line_amount": "24526.42"
+        }
+      ]
+    },
+    {
+      "purchase_order": "DOM1100MAX287026",
+      "award_date": "2026-10-20",
+      "vendor_code": "TEC4570250",
+      "vendor_name": "TECHLINE INC",
+      "line_amount_sum": "142131.62",
+      "items": [
+        {
+          "commodity_code": "8903053",
+          "description": "MANHOLES, PRECAST, TYPE A",
+          "quantity": "2",
+          "unit": "EA",
+          "unit_price": "7533.6",
+          "line_amount": "15067.2"
+        },
+        {
+          "commodity_code": "8903053",
+          "description": "MANHOLES, PRECAST, TYPE A",
+          "quantity": "3",
+          "unit": "EA",
+          "unit_price": "7824.13",
+          "line_amount": "23472.39"
+        },
+        {
+          "commodity_code": "8903053",
+          "description": "MANHOLES, PRECAST, TYPE A",
+          "quantity": "3",
+          "unit": "EA",
+          "unit_price": "33593.77",
+          "line_amount": "100781.31"
+        },
+        {
+          "commodity_code": "8903053",
+          "description": "MANHOLES, PRECAST, TYPE A",
+          "quantity": "8",
+          "unit": "EA",
+          "unit_price": "351.34",
+          "line_amount": "2810.72"
+        }
+      ]
+    },
+    {
+      "purchase_order": "DOM1100MAX286438",
+      "award_date": "2026-10-15",
+      "vendor_code": "TEC4570250",
+      "vendor_name": "TECHLINE INC",
+      "line_amount_sum": "5500.00",
+      "items": [
+        {
+          "commodity_code": "28586",
+          "description": "Transformers, Power Distribution (Incl. Fluid Fill",
+          "quantity": "2",
+          "unit": "EA",
+          "unit_price": "2750",
+          "line_amount": "5500"
+        }
+      ]
+    },
+    {
+      "purchase_order": "DOM1100MAX285757",
+      "award_date": "2026-10-08",
+      "vendor_code": "TEC4570250",
+      "vendor_name": "TECHLINE INC",
+      "line_amount_sum": "641966.80",
+      "items": [
+        {
+          "commodity_code": "28569",
+          "description": "Misc. Electrical Equipment and Supplies (Not Otherwise Class",
+          "quantity": "20",
+          "unit": "EA",
+          "unit_price": "6218",
+          "line_amount": "124360"
+        },
+        {
+          "commodity_code": "28569",
+          "description": "Misc. Electrical Equipment and Supplies (Not Otherwise Class",
+          "quantity": "20",
+          "unit": "EA",
+          "unit_price": "25880.34",
+          "line_amount": "517606.8"
+        }
+      ]
+    },
+    {
+      "purchase_order": "DOM1100MAX285582",
+      "award_date": "2026-10-08",
+      "vendor_code": "TEC4570250",
+      "vendor_name": "TECHLINE INC",
+      "line_amount_sum": "22810.00",
+      "items": [
+        {
+          "commodity_code": "28586",
+          "description": "Transformers, Power Distribution (Incl. Fluid Fill",
+          "quantity": "2",
+          "unit": "EA",
+          "unit_price": "5395",
+          "line_amount": "10790"
+        },
+        {
+          "commodity_code": "28586",
+          "description": "Transformers, Power Distribution (Incl. Fluid Fill",
+          "quantity": "2",
+          "unit": "EA",
+          "unit_price": "6010",
+          "line_amount": "12020"
+        }
+      ]
+    },
+    {
+      "purchase_order": "DOM1100MAX284040",
+      "award_date": "2026-09-24",
+      "vendor_code": "TEC4570250",
+      "vendor_name": "TECHLINE INC",
+      "line_amount_sum": "9900.00",
+      "items": [
+        {
+          "commodity_code": "28586",
+          "description": "Transformers, Power Distribution (Incl. Fluid Fill",
+          "quantity": "1",
+          "unit": "EA",
+          "unit_price": "9900",
+          "line_amount": "9900"
+        }
+      ]
+    },
+    {
+      "purchase_order": "DOM1100MAX283802",
+      "award_date": "2026-09-23",
+      "vendor_code": "TEC4570250",
+      "vendor_name": "TECHLINE INC",
+      "line_amount_sum": "22000.00",
+      "items": [
+        {
+          "commodity_code": "28586",
+          "description": "Transformers, Power Distribution (Incl. Fluid Fill",
+          "quantity": "5",
+          "unit": "EA",
+          "unit_price": "4400",
+          "line_amount": "22000"
+        }
+      ]
+    },
+    {
+      "purchase_order": "DOM1100MAX283612",
+      "award_date": "2026-09-21",
+      "vendor_code": "TEC4570250",
+      "vendor_name": "TECHLINE INC",
+      "line_amount_sum": "16140.00",
+      "items": [
+        {
+          "commodity_code": "28586",
+          "description": "Transformers, Power Distribution (Incl. Fluid Fill",
+          "quantity": "3",
+          "unit": "EA",
+          "unit_price": "5380",
+          "line_amount": "16140"
+        }
+      ]
+    },
+    {
+      "purchase_order": "CT630026090900401",
+      "award_date": "2026-09-09",
+      "vendor_code": "V00000946816",
+      "vendor_name": "Tenoch Distribution LLC",
+      "line_amount_sum": "28573.49",
+      "items": [
+        {
+          "commodity_code": "65834",
+          "description": "Pipe, Concrete",
+          "quantity": "1",
+          "unit": "EA",
+          "unit_price": "2980.44",
+          "line_amount": "2980.44"
+        },
+        {
+          "commodity_code": "65834",
+          "description": "Pipe, Concrete",
+          "quantity": "1",
+          "unit": "EA",
+          "unit_price": "4298.79",
+          "line_amount": "4298.79"
+        },
+        {
+          "commodity_code": "65834",
+          "description": "Pipe, Concrete",
+          "quantity": "2",
+          "unit": "EA",
+          "unit_price": "440.89",
+          "line_amount": "881.78"
+        },
+        {
+          "commodity_code": "65834",
+          "description": "Pipe, Concrete",
+          "quantity": "2",
+          "unit": "EA",
+          "unit_price": "510",
+          "line_amount": "1020"
+        },
+        {
+          "commodity_code": "65834",
+          "description": "Pipe, Concrete",
+          "quantity": "4",
+          "unit": "EA",
+          "unit_price": "3081.72",
+          "line_amount": "12326.88"
+        },
+        {
+          "commodity_code": "65834",
+          "description": "Pipe, Concrete",
+          "quantity": "48",
+          "unit": "LNFT",
+          "unit_price": "147.2",
+          "line_amount": "7065.6"
+        }
+      ]
+    },
+    {
+      "purchase_order": "DO220026090215291",
+      "award_date": "2026-09-02",
+      "vendor_code": "HUG8319237",
+      "vendor_name": "Core & Main LP",
+      "line_amount_sum": "1434.32",
+      "items": [
+        {
+          "commodity_code": "67070",
+          "description": "Valves, Bronze: Angle, Ball, Check, Gate, Globe, e",
+          "quantity": "4",
+          "unit": "EA",
+          "unit_price": "358.58",
+          "line_amount": "1434.32"
+        }
+      ]
+    },
+    {
+      "purchase_order": "CT2200AW260602092",
+      "award_date": "2026-06-06",
+      "vendor_code": "HAN7137140",
+      "vendor_name": "Forterra Pipe & Precast LLC",
+      "line_amount_sum": "6090.00",
+      "items": [
+        {
+          "commodity_code": "89040",
+          "description": "Meter Boxes, Meter Vaults, and Valve Boxes (See 21",
+          "quantity": "1",
+          "unit": "EA",
+          "unit_price": "6090",
+          "line_amount": "6090"
+        }
+      ]
+    },
+    {
+      "purchase_order": "CT630025112000042",
+      "award_date": "2025-11-20",
+      "vendor_code": "HAN7137140",
+      "vendor_name": "Forterra Pipe & Precast LLC",
+      "line_amount_sum": "33938.43",
+      "items": [
+        {
+          "commodity_code": "2102856",
+          "description": "PIPE, CULVERT",
+          "quantity": "1",
+          "unit": "EA",
+          "unit_price": "735",
+          "line_amount": "735"
+        },
+        {
+          "commodity_code": "2102856",
+          "description": "PIPE, CULVERT",
+          "quantity": "1",
+          "unit": "EA",
+          "unit_price": "4578.43",
+          "line_amount": "4578.43"
+        },
+        {
+          "commodity_code": "2102856",
+          "description": "PIPE, CULVERT",
+          "quantity": "4",
+          "unit": "EA",
+          "unit_price": "7156.25",
+          "line_amount": "28625"
+        }
+      ]
+    }
+  ]
+}
