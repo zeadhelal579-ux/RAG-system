@@ -162,6 +162,7 @@ export const ar = {
     replacement: "النسخة الحالية تفضل متاحة لحد ما تجهيز الملف الجديد يكتمل.",
     oneReplacementFile: "اختار ملف واحد للنسخة الجديدة.",
     demoSample: "تنزيل فاتورة تجريبية",
+    demoContractSample: "تنزيل عقد تجريبي",
     demoSampleError: "تعذر تنزيل الفاتورة التجريبية.",
   },
   review: {
