@@ -1,31 +1,46 @@
-# Bayan | بيان — Procurement RAG & Invoice Intelligence
+# بيان · واجهة منصة الأعمال الذكية
 
-An Arabic-first procurement intelligence platform for teams that need reliable answers from approved supplier invoices and supply contracts. Bayan combines structured purchasing analytics, document extraction and source-grounded conversations.
+واجهة عربية من اليمين لليسار لإدارة فواتير التوريد والسؤال عن السجلات المعتمدة.
 
-## Capabilities
+## التشغيل
 
-- Arabic RTL React interface with a responsive chat workspace, conversation history and source previews.
-- Invoice upload, extraction, review, validation and approval with optimistic revision checks.
-- Supplier, material and price-history queries; amounts derive from approved purchase orders.
-- PDF contract indexing, hybrid lexical/semantic search, cited passages and document version replacement.
-- Multi-tenant roles and permissions with PostgreSQL, FastAPI, Gemini tool orchestration and SSE streaming.
+من مجلد `front-end` باستخدام Node.js 20.19+ ضمن سلسلة 20 أو Node.js 22.12 فما فوق:
 
-## Repository branches
+```powershell
+npm ci
+npm run dev:demo
+```
 
-| Branch | Purpose |
-|---|---|
-| [frontend](../../tree/frontend) | Original connected React/TypeScript application and browser demo mode |
-| [frontend-deploy](../../tree/frontend-deploy) | Standalone showcase with 32 fictional invoices, 6 searchable PDF contracts, four accounts and local review/answer workflows |
-| [backend](../../tree/backend) | FastAPI, PostgreSQL, Alembic, secure storage and worker, API contract and tests |
-| [ai](../../tree/ai) | Integrated RAG, Gemini, invoice capture, tool orchestration, evaluation source and attributed data references |
-| [system-design](../../tree/system-design) | Interactive system architecture atlas, original design documents and diagrams |
+افتح العنوان اللي يطبعه Vite. في شاشة الدخول اختار حساب المدير والمراجع، المراجع، الحساب محدود الصلاحيات، أو الشركة الثانية. من «المستندات» نزّل الفاتورة التجريبية وارفعها، ثم راجعها واعتمدها، واسأل المساعد عن آخر توريدة لأحمد حسن. تقدر كمان تفتح `INV-CU-0448.png` لمراجعة فاتورة فيها مورد غير محسوم وإجمالي يحتاج تصحيحًا.
 
-## Deploy the client showcase on Vercel
+الديمو بيحفظ الملفات والسجلات والمحادثات الخيالية داخل IndexedDB. بيتعرّف على الفاتورة التجريبية المحمّلة من نفس المتصفح، ويعرض الإدخال اليدوي عند رفع ملف مختلف. إجابات الديمو مبنية على قواعد وسجلات الديمو المحلية.
 
-Import the repository, select **frontend-deploy**, framework **Vite**, root **.**, install **npm ci**, build **npm run build**, output **dist**. No external service or environment variable is required. Click **zead** for the demo workspace, try a supplier question, or ask about payment terms in contract BAYAN-CU-2026-01 and open the cited PDF.
+## الربط بالـ API
 
-The showcase uses fictional seeded records, deterministic local answers, text extraction from uploaded PDFs, and IndexedDB. Original Gemini-backed invoice extraction and retrieval require a configured connected backend. Local databases, credentials and third-party receipt images with unresolved redistribution terms remain on the development machine.
+```powershell
+npm run dev
+npm run build
+npm run preview
+```
 
-## Connected setup
+الواجهة بتطلب `/api` من نفس عنوانها. في `dev` و`preview`، Vite بيمرّر الطلب إلى `http://127.0.0.1:8000`، و`BAYAN_API_PROXY_TARGET` يغيّر عنوان الباك إند لو احتجت. ملفات البناء الحي في `dist`. خدمة الويب في Compose بتخدم `dist` وبتدعم فتح مسارات React مباشرة وبث `POST /api/chat`. لتوليد نسخة الديمو استخدم `npm run build:demo`، ومعاينتها محليًا بـ `npm run preview:demo`.
 
-Check out frontend and backend into sibling folders named `front-end` and `back-end`. Follow backend README for PostgreSQL, migrations, environment variables and Docker Compose. It requires your own Gemini API key for live generation and extraction.
+المسارات `/login`، `/chat`، `/documents`، و`/documents/:document_id/review` هي نطاق V1. العميل يطبّق REST وSSE حسب العقد المشترك وقرارات المراجعة الأحدث، بما فيها `revision` و`expected_revision` في دورة المراجعة. `/health` مخصص لخدمة التشغيل. ربط الباك إند الفعلي يتطلب تشغيله وتطبيق نفس العقد.
+
+## الفحوص
+
+```powershell
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run build:demo
+```
+
+الاختبارات تغطي قراءة بث SSE، صيغة العقد والترجمة، الأرقام والتواريخ، وحفظ المراجعة والاعتماد والتعامل مع نسخة أحدث.
+
+## بيان · frontend
+
+React وVite. المسار الأساسي للمستخدم هو افتح المستندات من القائمة → راجع فاتورة تجريبية أو ارفع عينة غير حساسة → افحص البنود قبل اعتمادها ثم ارجع للمحادثة. الواجهة المتصلة تعتمد على جلسة الخادم وعقد POST /chat.
+
+نقطة الدخول `src`. راجع [تفاصيل الإعداد والاختبار](../docs/architecture/frontend.md) و[الإصدارات والاعتماديات](../docs/TOOLS.md). من [مجلد التشغيل](.) استخدم `npm ci && npm run build` بعد إعداد المتطلبات. عند تعارض النسخة أعد فتح المستند وقارن البنود قبل الاعتماد.
